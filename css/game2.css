@@ -1,0 +1,106 @@
+/* עיצוב משחק 4 בשורה מבוסס DOM ו-CSS Grid */
+.game-header {
+    background-color: var(--card-bg);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+}
+
+.btn-secondary {
+    background-color: #475569;
+    text-decoration: none;
+}
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 20px;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--card-bg);
+    padding: 12px 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* לוח כחול קלאסי 7 עמודות על 6 שורות */
+.c4-board {
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    grid-template-rows: repeat(6, 60px);
+    gap: 8px;
+    background-color: #1d4ed8;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 4px solid #1e40af;
+    direction: ltr;
+}
+
+.slot {
+    width: 60px;
+    height: 60px;
+    background-color: #0f172a;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7);
+    transition: transform 0.15s, background-color 0.25s;
+}
+
+.slot:hover {
+    transform: scale(1.04);
+}
+
+.slot.player1 {
+    background-color: #ef4444;
+    box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.4), 0 0 10px rgba(239, 68, 68, 0.6);
+    animation: dropIn 0.25s ease-out;
+}
+
+.slot.player2 {
+    background-color: #eab308;
+    box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.4), 0 0 10px rgba(234, 179, 8, 0.6);
+    animation: dropIn 0.25s ease-out;
+}
+
+.slot.win-highlight {
+    border: 4px solid #ffffff;
+    transform: scale(1.08);
+}
+
+@keyframes dropIn {
+    from { transform: translateY(-25px); opacity: 0.7; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.winner-box {
+    margin-top: 20px;
+    background-color: var(--card-bg);
+    padding: 20px 35px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid var(--success);
+}
+
+.winner-box h2 {
+    margin-bottom: 12px;
+    color: var(--success);
+}

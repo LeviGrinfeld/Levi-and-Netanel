@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לובי המשחקים</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/lobby.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="user-greeting">
+            שלום, <strong id="display-name">שחקן</strong> | ניקוד מצטבר: <span id="user-score" class="badge">0</span>
+        </div>
+        <button id="logout-btn" class="btn btn-danger">התנתק</button>
+    </header>
+
+    <main class="container">
+        <!-- אזור בחירת משחקים -->
+        <section class="games-section">
+            <h2>בחר משחק</h2>
+            <div class="games-grid">
+                
+                <!-- משחק 1: פעיל -->
+                <div class="game-card active-game">
+                    <div class="game-icon">🐍</div>
+                    <h3>סנייק (Snake)</h3>
+                    <p>אסוף תפוחים, הגדל את הנחש ובחר רמת קושי. משחק תנועה ומהירות!</p>
+                    <a href="game1.html" class="btn">שחק עכשיו</a>
+                </div>
+
+                <!-- משחק 2: פעיל -->
+                <div class="game-card active-game">
+                    <div class="game-icon">🔴🟡</div>
+                    <h3>4 בשורה</h3>
+                    <p>משחק אסטרטגיה ולוגיקה לשניים. היה הראשון לחבר רביעייה!</p>
+                    <a href="game2.html" class="btn">שחק עכשיו</a>
+                </div>
+
+                <!-- משחק 3: בפיתוח -->
+                <div class="game-card dev-game">
+                    <span class="dev-badge">עדיין בפיתוח</span>
+                    <div class="game-icon">🃏</div>
+                    <h3>סט (Set)</h3>
+                    <p>מצא שלישיות תואמות לפי צורה, צבע ומילוי.</p>
+                    <button class="btn disabled" disabled>בקרוב...</button>
+                </div>
+
+                <!-- משחק 4: בפיתוח -->
+                <div class="game-card dev-game">
+                    <span class="dev-badge">עדיין בפיתוח</span>
+                    <div class="game-icon">❌⭕</div>
+                    <h3>איקס עיגול</h3>
+                    <p>הקלאסיקה המוכרת בגרסת אונליין.</p>
+                    <button class="btn disabled" disabled>בקרוב...</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- אזור נתונים וטבלאות -->
+        <section class="stats-section">
+            <div class="stats-box">
+                <h3>🏆 טבלת מובילים (כל המשתמשים)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>מקום</th>
+                            <th>שם משתמש</th>
+                            <th>ניקוד כולל</th>
+                            <th>כניסה אחרונה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- ימולא דינמית ע"י JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="stats-box">
+                <h3>📜 הפעילות האחרונה שלי</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>משחק</th>
+                            <th>תוצאה</th>
+                            <th>ניקוד</th>
+                            <th>תאריך</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- ימולא דינמית ע"י JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/lobby.js"></script>
+</body>
+</html>

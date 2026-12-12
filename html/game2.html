@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 בשורה - Connect 4</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/game2.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <a href="lobby.html" class="btn btn-secondary">⬅ חזרה ללובי</a>
+        <h1>🔴🟡 4 בשורה</h1>
+        <div class="mode-selector">
+            <label for="game-mode">מצב משחק:</label>
+            <select id="game-mode">
+                <option value="ai" selected>נגד המחשב</option>
+                <option value="pvp">2 שחקנים (מקומי)</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <div class="status-bar">
+            <span id="turn-indicator">תור: שחקן אדום 🔴</span>
+            <button id="reset-btn" class="btn">משחק חדש</button>
+        </div>
+
+        <!-- לוח 6 שורות על 7 עמודות (מיוצר דינמית ב-DOM) -->
+        <div id="connect4-board" class="c4-board"></div>
+
+        <!-- הודעת ניצחון / תיקו -->
+        <div id="winner-banner" class="winner-box hidden">
+            <h2 id="winner-text"></h2>
+            <button id="play-again-btn" class="btn">סיבוב נוסף</button>
+        </div>
+    </main>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/game2.js"></script>
+</body>
+</html>
