@@ -123,3 +123,40 @@ h2, h3 {
 .data-table th {
     color: var(--text-muted);
 }
+
+/* הצמדת סרגל הניווט העליון */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* עיצוב תמונות המשחקים */
+.game-img {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: block;
+    border-radius: 14px;
+}
+
+/* עיצוב מסגרת ה-iframe */
+.instructions-section {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    margin-bottom: 30px;
+}
+
+.instructions-frame {
+    width: 100%;
+    height: 190px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+/* צביעת שורות זוגיות בטבלאות (pseudo-class) */
+.data-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}

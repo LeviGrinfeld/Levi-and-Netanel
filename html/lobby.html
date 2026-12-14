@@ -1,3 +1,4 @@
+<!-- עמוד הלובי הראשי: הצגת משחקים, הוראות ב-iframe, טבלת מובילים והיסטוריה -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -9,16 +10,14 @@
 </head>
 <body>
 
-        <!-- החלף את ה-header העליון בזה: -->
     <header class="navbar">
         <div class="user-greeting">
             שלום, <strong id="display-name">שחקן</strong> | 
             🐍 שיא סנייק: <span id="user-snake-score" class="badge">0</span> | 
-            🔴 נצחונות ב-4 בשורה: <span id="user-c4-wins" class="badge">0</span>
+            🔴 ניצחונות ב-4 בשורה: <span id="user-c4-wins" class="badge">0</span>
         </div>
         <button id="logout-btn" class="btn btn-danger">התנתק</button>
     </header>
-
 
     <main class="container">
         <!-- אזור בחירת משחקים -->
@@ -28,7 +27,7 @@
                 
                 <!-- משחק 1: פעיל -->
                 <div class="game-card active-game">
-                    <div class="game-icon">🐍</div>
+                    <img src="../img/snake.svg" alt="סנייק" class="game-img">
                     <h3>סנייק (Snake)</h3>
                     <p>אסוף תפוחים, הגדל את הנחש ובחר רמת קושי. משחק תנועה ומהירות!</p>
                     <a href="game1.html" class="btn">שחק עכשיו</a>
@@ -36,7 +35,7 @@
 
                 <!-- משחק 2: פעיל -->
                 <div class="game-card active-game">
-                    <div class="game-icon">🔴🟡</div>
+                    <img src="../img/connect4.svg" alt="4 בשורה" class="game-img">
                     <h3>4 בשורה</h3>
                     <p>משחק אסטרטגיה ולוגיקה לשניים. היה הראשון לחבר רביעייה!</p>
                     <a href="game2.html" class="btn">שחק עכשיו</a>
@@ -45,7 +44,7 @@
                 <!-- משחק 3: בפיתוח -->
                 <div class="game-card dev-game">
                     <span class="dev-badge">עדיין בפיתוח</span>
-                    <div class="game-icon">🃏</div>
+                    <img src="../img/set.svg" alt="סט" class="game-img">
                     <h3>סט (Set)</h3>
                     <p>מצא שלישיות תואמות לפי צורה, צבע ומילוי.</p>
                     <button class="btn disabled" disabled>בקרוב...</button>
@@ -54,7 +53,7 @@
                 <!-- משחק 4: בפיתוח -->
                 <div class="game-card dev-game">
                     <span class="dev-badge">עדיין בפיתוח</span>
-                    <div class="game-icon">❌⭕</div>
+                    <img src="../img/tictactoe.svg" alt="איקס עיגול" class="game-img">
                     <h3>איקס עיגול</h3>
                     <p>הקלאסיקה המוכרת בגרסת אונליין.</p>
                     <button class="btn disabled" disabled>בקרוב...</button>
@@ -63,20 +62,25 @@
             </div>
         </section>
 
+        <!-- אזור הוראות משחק מוטמע באמצעות iframe -->
+        <section class="instructions-section">
+            <h3>📖 חוקים והוראות המשחקים</h3>
+            <iframe src="instructions.html" title="הוראות המשחקים" class="instructions-frame"></iframe>
+        </section>
+
         <!-- אזור נתונים וטבלאות -->
         <section class="stats-section">
             <div class="stats-box">
                 <h3>🏆 טבלת מובילים (כל המשתמשים)</h3>
                 <table class="data-table">
-                     <thead>
+                    <thead>
                         <tr>
                             <th>מקום</th>
                             <th>שם משתמש</th>
                             <th>🐍 שיא סנייק</th>
-                            <th>🔴 נצחונות ב-4 בשורה</th>
+                            <th>🔴 ניצחונות ב-4 בשורה</th>
                         </tr>
                     </thead>
-
                     <tbody id="leaderboard-body">
                         <!-- ימולא דינמית ע"י JS -->
                     </tbody>
