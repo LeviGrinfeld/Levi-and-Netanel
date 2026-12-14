@@ -9,12 +9,16 @@
 </head>
 <body>
 
+        <!-- החלף את ה-header העליון בזה: -->
     <header class="navbar">
         <div class="user-greeting">
-            שלום, <strong id="display-name">שחקן</strong> | ניקוד מצטבר: <span id="user-score" class="badge">0</span>
+            שלום, <strong id="display-name">שחקן</strong> | 
+            🐍 שיא סנייק: <span id="user-snake-score" class="badge">0</span> | 
+            🔴 נצחונות ב-4 בשורה: <span id="user-c4-wins" class="badge">0</span>
         </div>
         <button id="logout-btn" class="btn btn-danger">התנתק</button>
     </header>
+
 
     <main class="container">
         <!-- אזור בחירת משחקים -->
@@ -64,14 +68,15 @@
             <div class="stats-box">
                 <h3>🏆 טבלת מובילים (כל המשתמשים)</h3>
                 <table class="data-table">
-                    <thead>
+                     <thead>
                         <tr>
                             <th>מקום</th>
                             <th>שם משתמש</th>
-                            <th>ניקוד כולל</th>
-                            <th>כניסה אחרונה</th>
+                            <th>🐍 שיא סנייק</th>
+                            <th>🔴 נצחונות ב-4 בשורה</th>
                         </tr>
                     </thead>
+
                     <tbody id="leaderboard-body">
                         <!-- ימולא דינמית ע"י JS -->
                     </tbody>
@@ -86,7 +91,6 @@
                             <th>משחק</th>
                             <th>תוצאה</th>
                             <th>ניקוד</th>
-                            <th>תאריך</th>
                         </tr>
                     </thead>
                     <tbody id="history-body">

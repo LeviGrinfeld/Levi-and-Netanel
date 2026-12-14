@@ -12,21 +12,21 @@ if (!currentUser) {
 }
 
 function initLobby() {
-    // הצגת שם המשתמש והניקוד המצטבר
     document.getElementById('display-name').textContent = currentUser.fullName;
-    document.getElementById('user-score').textContent = currentUser.totalScore || 0;
+    document.getElementById('user-snake-score').textContent = currentUser.snakeHighScore || 0;
+    document.getElementById('user-c4-wins').textContent = currentUser.connect4Wins || 0;
 
     renderLeaderboard();
     renderUserHistory();
 }
 
-/**
- * בניית טבלת המובילים מכלל המשתמשים במערכת
- */
 function renderLeaderboard() {
     const users = getAllUsers();
-    // מיון המשתמשים מהניקוד הגבוה לנמוך
-    const sortedUsers = [...users].sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+    const sortedUsers = [...users].sort((a, b) => {
+        const rankA = (a.snakeHighScore || 0) + ((a.connect4Wins || 0) * 50);
+        const rankB = (b.snakeHighScore || 0) + ((b.connect4Wins || 0) * 50);
+        return rankB - rankA;
+    });
     
     const tbody = document.getElementById('leaderboard-body');
     tbody.innerHTML = '';
@@ -36,12 +36,13 @@ function renderLeaderboard() {
         tr.innerHTML = `
             <td>#${index + 1}</td>
             <td><strong>${user.username}</strong></td>
-            <td>${user.totalScore || 0}</td>
-            <td>${user.lastLogin || '-'}</td>
+            <td>${user.snakeHighScore || 0}</td>
+            <td>${user.connect4Wins || 0}</td>
         `;
         tbody.appendChild(tr);
     });
 }
+
 
 /**
  * הצגת היסטוריית המשחקים של המשתמש המחובר
@@ -64,7 +65,6 @@ function renderUserHistory() {
             <td>${item.game}</td>
             <td>${item.result}</td>
             <td>+${item.score}</td>
-            <td>${item.date}</td>
         `;
         tbody.appendChild(tr);
     });

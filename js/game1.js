@@ -8,15 +8,21 @@ if (!getCurrentUser()) {
     window.location.href = '../index.html';
 }
 
-const BOARD_SIZE = 20;
+
 const boardElement = document.getElementById('game-board');
 const scoreElement = document.getElementById('current-score');
 const difficultySelect = document.getElementById('difficulty');
 const startBtn = document.getElementById('start-btn');
-const restartBtn = document.getElementById('restart-btn');
+const endtBtn = document.getElementById('end-btn');
 const gameOverBox = document.getElementById('game-over-box');
 const finalScoreText = document.getElementById('final-score-text');
 
+const boardSizeSelect = document.getElementById('board-size');
+const gameModeSelect = document.getElementById('game-mode');
+
+let boardSize = 20;
+let isPaused = false;
+let obstacles = [];
 let cells = [];
 let snake = [];
 let appleIndex = 0;
@@ -27,13 +33,16 @@ let applesEaten = 0;
 let gameInterval = null;
 let isGameRunning = false;
 
+
+
 /**
  * יצירת תאי הלוח ב-DOM
  */
 function createBoard() {
+    boardElement.style.setProperty('--board-size', boardSize); // מעדכן את ה-CSS אוטומטית!
     boardElement.innerHTML = '';
     cells = [];
-    for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
+    for (let i = 0; i < boardSize * boardSize; i++) {
         const cell = document.createElement('div');
         cell.classList.add('cell');
         boardElement.appendChild(cell);
@@ -41,30 +50,60 @@ function createBoard() {
     }
 }
 
+
 /**
  * אתחול והתחלת משחק חדש
  */
 function startGame() {
     clearInterval(gameInterval);
     gameOverBox.classList.add('hidden');
-    
+    const center = Math.floor((boardSize * boardSize) / 2) + Math.floor(boardSize / 2);
     // איפוס משתנים
-    snake =snake = [210, 209, 208]; // מיקום התחלתי במרכז הלוח
+       if (gameModeSelect.value === '6') {
+        snake = [];
+        for (let r = 0; r < boardSize; r++) {
+            for (let c = 0; c < boardSize; c++) {
+                const col = r % 2 === 0 ? c : (boardSize - 1 - c);
+                snake.push(r * boardSize + col);
+            }
+        }
+        snake.reverse();
+    } else {
+        const center = Math.floor((boardSize * boardSize) / 2) + Math.floor(boardSize / 2);
+        snake = [center, center - 1, center - 2];
+    }
+
     direction = 1;
     nextDirection = 1;
     score = 0;
     applesEaten = 0;
     scoreElement.textContent = score;
     isGameRunning = true;
+    isPaused = false;
+    gameModeSelect.disabled = true;
+    difficultySelect.disabled = true;
+    boardSizeSelect.disabled = true;
+    startBtn.textContent = 'השהה ⏸️';
+    endtBtn.disabled=false;
+    startBtn.classList.add('nav-active-border');
+    endtBtn.classList.add('nav-active-border');
 
     // ניקוי הלוח וציור ראשוני
     cells.forEach(c => c.className = 'cell');
     drawSnake();
     spawnApple();
 
+    obstacles = [];
+    if (gameModeSelect.value === '3'||gameModeSelect.value ==='4') {
+        spawnObstacles(8); // מייצר 8 מכשולים על הלוח
+    }
+
     // הפעלת טיימר התנועה לפי רמת הקושי שנבחרה
     const speed = parseInt(difficultySelect.value);
     gameInterval = setInterval(moveSnake, speed);
+
+    
+
 }
 
 /**
@@ -80,16 +119,86 @@ function drawSnake() {
 }
 
 /**
- * הגרלת מיקום חדש לתפוח שאינו על גוף הנחש
+ * הגרלת מיקום חדש לתפוח בהתאם למצב הלוח ולסוג המשחק
  */
 function spawnApple() {
     cells[appleIndex]?.classList.remove('apple');
-    do {
-        appleIndex = Math.floor(Math.random() * (BOARD_SIZE * BOARD_SIZE));
-    } while (snake.includes(appleIndex));
     
+    const totalFreeSpace = (boardSize * boardSize) - obstacles.length;
+    const isBoardFull = snake.length >= totalFreeSpace;
+
+    if (isBoardFull) {
+        if (gameModeSelect.value === '6') {
+            // רק במצב 6: מגריל תפוח על הנחש כשהלוח מלא בתחילת המשחק
+            do {
+                appleIndex = Math.floor(Math.random() * (boardSize * boardSize));
+            } while (appleIndex === snake[0]);
+        } else {
+            // בכל מצב אחר: השחקן מילא את כל הלוח! לא מוסיפים תפוח ומסיימים בניצחון
+            return endGame();
+        }
+    } else {
+        // יש מקום פנוי בלוח -> מגריל תפוח רק בתא פנוי
+        do {
+            appleIndex = Math.floor(Math.random() * (boardSize * boardSize));
+        } while (snake.includes(appleIndex) || obstacles.includes(appleIndex));
+    }
+
     cells[appleIndex].classList.add('apple');
 }
+
+
+/**
+ * הגרלת קרשים (מכשולים באורך 2 משבצות) במאונך ובמאוזן
+ * @param {number} plankCount - כמות הקרשים להצבה על הלוח
+ */
+function spawnObstacles(plankCount) {
+    let created = 0;
+    let attempts = 0;
+
+    
+   const midRowStart = Math.floor(boardSize / 2) * boardSize;
+// פונקציית עזר שבודקת שתא מסוים פנוי ובטוח להצבה
+    const isCellSafe = (idx) => {
+        return idx >= 0 &&
+               idx < boardSize * boardSize &&
+               !snake.includes(idx) &&
+               idx !== appleIndex &&
+               !obstacles.includes(idx) &&
+               (idx < midRowStart || idx > midRowStart + boardSize);
+    };
+
+    while (created < plankCount && attempts < 200) {
+        attempts++;
+        const pos1 = Math.floor(Math.random() * (boardSize * boardSize));
+        const isHorizontal = Math.random() < 0.5; // 50% סיכוי למאוזן, 50% למאונך
+
+        if (isHorizontal) {
+            // מוודא שהתא הראשון לא נמצא בקצה הימני של השורה (כדי שלא יגלוש לשורה הבאה)
+            if (pos1 % boardSize === boardSize - 1) continue;
+            const pos2 = pos1 + 1;
+
+            if (isCellSafe(pos1) && isCellSafe(pos2)) {
+                obstacles.push(pos1, pos2);
+                cells[pos1].classList.add('obstacle', 'plank-h-left');
+                cells[pos2].classList.add('obstacle', 'plank-h-right');
+                created++;
+            }
+        } else {
+            // קרש מאונך: תא ראשון ותא אחד מתחתיו (+20)
+            const pos2 = pos1 + boardSize;
+
+            if (isCellSafe(pos1) && isCellSafe(pos2)) {
+                obstacles.push(pos1, pos2);
+                cells[pos1].classList.add('obstacle', 'plank-v-top');
+                cells[pos2].classList.add('obstacle', 'plank-v-bottom');
+                created++;
+            }
+        }
+    }
+}
+
+
 
 /**
  * צעד תנועה בודד של הנחש ובדיקת התנגשויות
@@ -97,16 +206,31 @@ function spawnApple() {
 function moveSnake() {
     direction = nextDirection;
     const head = snake[0];
-    const newHead = head + direction;
+    let newHead = head + direction;
+    const mode = gameModeSelect.value;
 
-    // בדיקת פגיעה בקירות (למעלה, למטה, ימין, שמאל)
-    const hitTop = direction === -BOARD_SIZE && head < BOARD_SIZE;
-    const hitBottom = direction === BOARD_SIZE && head >= BOARD_SIZE * (BOARD_SIZE - 1);
-    const hitRight = direction === 1 && head % BOARD_SIZE === BOARD_SIZE - 1;
-    const hitLeft = direction === -1 && head % BOARD_SIZE === 0;
-    const hitSelf = snake.includes(newHead);
+    // בדיקת מיקום ביחס לקירות
+    const atTop = direction === -boardSize && head < boardSize;
+    const atBottom = direction === boardSize && head >= boardSize * (boardSize - 1);
+    const atRight = direction === 1 && head % boardSize === boardSize - 1;
+    const atLeft = direction === -1 && head % boardSize === 0;
 
-    if (hitTop || hitBottom || hitRight || hitLeft || hitSelf) {
+    if (mode === '1' || mode === '3') {
+        if (atTop || atBottom || atRight || atLeft) {
+            return endGame();
+        }
+    } else if (mode === '2' || mode === '4' || mode === '5' || mode === '6') {
+        if (atRight) newHead = head - (boardSize - 1);
+        else if (atLeft) newHead = head + (boardSize - 1);
+        else if (atTop) newHead = head + boardSize * (boardSize - 1);
+        else if (atBottom) newHead = head - boardSize * (boardSize - 1);
+    }
+
+    // בדיקת התנגשות במכשול או בגוף הנחש (בלי else לפני!)
+    const hitSelf = snake.includes(newHead) && mode !== '5' && mode !== '6';
+    const hitObstacle = obstacles.includes(newHead);
+
+    if (hitSelf || hitObstacle) {
         return endGame();
     }
 
@@ -116,8 +240,22 @@ function moveSnake() {
     if (newHead === appleIndex) {
         applesEaten++;
         const multiplier = parseInt(difficultySelect.selectedOptions[0].dataset.mult);
-        score += 10 * multiplier;
-        scoreElement.textContent = score;
+        
+//הוספת ניקוד
+        if (mode !== '5'&&mode !== '6') {
+            score += multiplier;
+            scoreElement.textContent = score;
+        }
+
+        if (mode === '6') {
+            snake.pop();
+            snake.pop();
+
+            if (snake.length <= 1) {
+                drawSnake();
+                return winReverseSnake();
+            }
+        }
         spawnApple();
     } else {
         snake.pop();
@@ -133,13 +271,25 @@ function endGame() {
     isGameRunning = false;
     clearInterval(gameInterval);
     
-    finalScoreText.textContent = `צברת ${score} נקודות (אכלת ${applesEaten} תפוחים)!`;
+    finalScoreText.textContent = `צברת ${score} נקודות (${applesEaten} תפוחים)!`;
     gameOverBox.classList.remove('hidden');
 
     // שמירה ב-LocalStorage דרך קובץ התשתית
-    if (score > 0) {
-        recordGameActivity('סנייק', score, `אכל ${applesEaten} תפוחים`);
+    if (applesEaten ) {
+        recordGameActivity('סנייק', score, ` ${applesEaten} תפוחים`);
     }
+
+    difficultySelect.disabled = false;
+    gameModeSelect.disabled = false;
+    boardSizeSelect.disabled = false;
+    endtBtn.disabled = true;
+    isGameRunning = false;
+    isPaused = false;
+    startBtn.textContent = 'התחל משחק ▶️';
+    startBtn.classList.remove('nav-active-border');
+    endtBtn.classList.remove('nav-active-border');
+
+
 }
 
 // האזנה למקשי החצים (ומונע גלילה של הדף בזמן משחק)
@@ -152,12 +302,63 @@ document.addEventListener('keydown', (e) => {
 
     if (e.key === 'ArrowRight' && direction !== -1) nextDirection = 1;
     else if (e.key === 'ArrowLeft' && direction !== 1) nextDirection = -1;
-    else if (e.key === 'ArrowUp' && direction !== BOARD_SIZE) nextDirection = -BOARD_SIZE;
-    else if (e.key === 'ArrowDown' && direction !== -BOARD_SIZE) nextDirection = BOARD_SIZE;
+    else if (e.key === 'ArrowUp' && direction !== boardSize) nextDirection = -boardSize;
+    else if (e.key === 'ArrowDown' && direction !== -boardSize) nextDirection = boardSize;
 });
 
-startBtn.addEventListener('click', startGame);
-restartBtn.addEventListener('click', startGame);
+
+startBtn.addEventListener('click', () => {
+    if (!isGameRunning) {
+        // מצב 1: המשחק עוד לא התחיל -> מתחילים חדש
+        startGame();
+    } else if (!isPaused) {
+        // מצב 2: המשחק רץ -> משהים את הטיימר
+        isPaused = true;
+        clearInterval(gameInterval);
+        startBtn.textContent = 'המשך ▶️';
+    } else {
+        // מצב 3: המשחק מושהה -> ממשיכים מאותה נקודה
+        isPaused = false;
+        const speed = parseInt(difficultySelect.value);
+        gameInterval = setInterval(moveSnake, speed);
+        startBtn.textContent = 'השהה ⏸️';
+    }
+});
+
+endtBtn.addEventListener('click',() => {
+    if (isGameRunning)
+        endGame()
+});
 
 // בניית הלוח בטעינת העמוד
 createBoard();
+
+
+boardSizeSelect.addEventListener('change', () => {
+    boardSize = parseInt(boardSizeSelect.value);
+    boardElement.style.setProperty('--board-size', boardSize);
+    createBoard();
+});
+
+
+/**
+ * סיום בניצחון במצב סנייק הפוך (כשהנחש הצטמצם לחוליה אחת)
+ */
+function winReverseSnake() {
+    isGameRunning = false;
+    isPaused = false;
+    clearInterval(gameInterval);
+
+    finalScoreText.textContent = `אלוף! כיווצת את הנחש עד הסוף 🏆`;
+    gameOverBox.classList.remove('hidden');
+
+    recordGameActivity('סנייק', score, `${applesEaten} תפוחים`);
+
+    difficultySelect.disabled = false;
+    gameModeSelect.disabled = false;
+    boardSizeSelect.disabled = false;
+    endtBtn.disabled = true;
+    startBtn.textContent = 'התחל משחק ▶️';
+    startBtn.classList.remove('nav-active-border');
+    endtBtn.classList.remove('nav-active-border');
+}

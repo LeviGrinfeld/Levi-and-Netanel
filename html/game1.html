@@ -11,7 +11,7 @@
 
     <header class="game-header">
         <a href="lobby.html" class="btn btn-secondary">⬅ חזרה ללובי</a>
-        <h1>🐍 סנייק (Snake)</h1>
+        <h1>🐍 סנייק </h1>
         <div class="score-panel">ניקוד נוכחי: <span id="current-score">0</span></div>
     </header>
 
@@ -20,14 +20,36 @@
         <div class="controls-bar">
             <label for="difficulty">רמת קושי:</label>
             <select id="difficulty">
-                <option value="200" data-mult="1">קל (איטי)</option>
-                <option value="120" data-mult="2" selected>בינוני (רגיל)</option>
-                <option value="70" data-mult="3">קשה (מהיר)</option>
+                <option value="200" data-mult="10">קל</option>
+                <option value="120" data-mult="15" selected>בינוני</option>
+                <option value="70" data-mult="25">קשה </option>
+                <option value="35" data-mult="40">קשה מאוד </option>
             </select>
+
+         <label for="game-mode">מצב משחק:</label>
+            <select id="game-mode">
+                <option value="1" selected>קלאסי</option>
+                <option value="2">מעבר חופשי</option>
+                <option value="3">מכשולים - קלאסי</option>
+                <option value="4">מכשולים - מעבר חופשי</option>
+                <option value="5">אין סופי - ללא ניקוד</option>
+                <option value="6">סנייק הפוך</option>
+
+            </select>
+
+            <label for="board-size">גודל לוח:</label>
+            <select id="board-size">
+                <option value="5"> פיצי</option>
+                <option value="10"> קטן</option>
+                <option value="20" selected> רגיל</option>
+                <option value="30">גדול</option>
+            </select>
+
             <button id="start-btn" class="btn">התחל משחק</button>
+            <button id="end-btn" class="btn btn-danger" disabled>סיים משחק</button>
         </div>
 
-        <p class="instructions">השתמש בחצי המקלדת כדי לנווט את הנחש ולאסוף תפוחים 🍎</p>
+        <p class="instructions">השתמש בחיצי המקלדת כדי לנווט את הנחש ולאסוף תפוחים 🍎</p>
 
         <!-- לוח המשחק (מיוצר דינמית ע"י JS) -->
         <div id="game-board" class="board"></div>
@@ -36,7 +58,6 @@
         <div id="game-over-box" class="game-over hidden">
             <h2>המשחק נגמר!</h2>
             <p id="final-score-text"></p>
-            <button id="restart-btn" class="btn">שחק שוב</button>
         </div>
     </main>
 

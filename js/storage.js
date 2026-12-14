@@ -72,10 +72,10 @@ function logoutUser() {
 }
 
 /**
- * שמירת תוצאת משחק והיסטוריית פעילות עבור המשתמש המחובר
- * @param {string} gameName - שם המשחק (למשל 'Snake' או 'Connect4')
- * @param {number} score - הניקוד שהושג
- * @param {string} resultText - תיאור קצר (למשל 'ניצחון' או '150 נקודות')
+ * שמירת שיא אישי נפרד לכל משחק והיסטוריית פעילות עבור המשתמש המחובר
+ * @param {string} gameName - שם המשחק ('סנייק' או '4 בשורה')
+ * @param {number} score - הניקוד שהושג במשחק הנוכחי
+ * @param {string} resultText - תיאור קצר של התוצאה
  */
 function recordGameActivity(gameName, score, resultText) {
     const currentUser = getCurrentUser();
@@ -85,8 +85,15 @@ function recordGameActivity(gameName, score, resultText) {
     const userIndex = users.findIndex(u => u.username === currentUser.username);
     
     if (userIndex !== -1) {
-        // עדכון ניקוד מצטבר
-        users[userIndex].totalScore = (users[userIndex].totalScore || 0) + score;
+        // עדכון שיא לסנייק וספירת ניצחונות ל-4 בשורה
+        if (gameName === 'סנייק') {
+            const currentSnakeHigh = users[userIndex].snakeHighScore || 0;
+            users[userIndex].snakeHighScore = Math.max(currentSnakeHigh, score);
+        } else if (gameName === '4 בשורה' && score >= 100) {
+            users[userIndex].connect4Wins = (users[userIndex].connect4Wins || 0) + 1;
+        }
+
+
         
         // הוספה להיסטוריית פעילויות
         if (!users[userIndex].history) {
@@ -103,3 +110,5 @@ function recordGameActivity(gameName, score, resultText) {
         saveAllUsers(users);
     }
 }
+
+
