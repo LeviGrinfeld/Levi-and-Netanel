@@ -160,3 +160,18 @@ h2, h3 {
 .data-table tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, 0.03);
 }
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+    .data-table th, .data-table td {
+        padding: 6px;
+        font-size: 0.8rem;
+    }
+}

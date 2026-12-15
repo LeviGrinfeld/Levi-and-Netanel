@@ -61,12 +61,14 @@ select {
     display: grid;
     grid-template-columns: repeat(var(--board-size, 20), 20px);
     grid-template-rows: repeat(var(--board-size, 20), 20px);
+    min-width: max-content; /* מונע כיווץ של הלוח מתחת לגודל המשבצות שנבחר! */
     background-color: #090d16;
     border: 3px solid var(--primary);
     border-radius: 8px;
     box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
     direction: ltr;
 }
+
 
 
 .cell {
@@ -140,3 +142,13 @@ select {
     box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.15);
 }
 
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .controls-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

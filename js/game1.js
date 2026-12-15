@@ -40,6 +40,9 @@ let isGameRunning = false;
  */
 function createBoard() {
     boardElement.style.setProperty('--board-size', boardSize); // מעדכן את ה-CSS אוטומטית!
+    const minPageWidth = Math.max(500, (boardSize * 20) + 60);
+    document.body.style.minWidth = `${minPageWidth}px`;
+
     boardElement.innerHTML = '';
     cells = [];
     for (let i = 0; i < boardSize * boardSize; i++) {

@@ -46,6 +46,7 @@ select {
     display: grid;
     grid-template-columns: repeat(7, 60px);
     grid-template-rows: repeat(6, 60px);
+    min-width: max-content; /* שומר על שלמות הלוח והעיגולים */
     gap: 8px;
     background-color: #1d4ed8;
     padding: 15px;
@@ -54,6 +55,7 @@ select {
     border: 4px solid #1e40af;
     direction: ltr;
 }
+
 
 .slot {
     width: 60px;
@@ -103,4 +105,21 @@ select {
 .winner-box h2 {
     margin-bottom: 12px;
     color: var(--success);
+}
+
+@media (max-width: 600px) {
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .c4-board {
+        grid-template-columns: repeat(7, 40px);
+        grid-template-rows: repeat(6, 40px);
+        gap: 5px;
+        padding: 10px;
+    }
+    .slot {
+        width: 40px;
+        height: 40px;
+    }
 }
