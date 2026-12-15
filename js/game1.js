@@ -16,6 +16,7 @@ const startBtn = document.getElementById('start-btn');
 const endtBtn = document.getElementById('end-btn');
 const gameOverBox = document.getElementById('game-over-box');
 const finalScoreText = document.getElementById('final-score-text');
+const applesElement = document.getElementById('apples-count');
 
 const boardSizeSelect = document.getElementById('board-size');
 const gameModeSelect = document.getElementById('game-mode');
@@ -60,6 +61,11 @@ function createBoard() {
 function startGame() {
     clearInterval(gameInterval);
     gameOverBox.classList.add('hidden');
+    score = 0;
+    applesEaten = 0;
+    scoreElement.textContent = score;
+    applesElement.textContent = applesEaten;
+
     const midRow = Math.floor(boardSize / 2);
     const midCol = Math.floor(boardSize / 2);
     const center = (midRow * boardSize) + midCol;
@@ -247,6 +253,7 @@ function moveSnake() {
     // בדיקת אכילת תפוח
     if (newHead === appleIndex) {
         applesEaten++;
+        applesElement.textContent = applesEaten;
         const multiplier = parseInt(difficultySelect.selectedOptions[0].dataset.mult);
         
 //הוספת ניקוד
@@ -302,7 +309,7 @@ function endGame() {
 
 // האזנה למקשי החצים (ומונע גלילה של הדף בזמן משחק)
 document.addEventListener('keydown', (e) => {
-    if (!isGameRunning) return;
+    if (!isGameRunning|| isPaused) return;
 
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -338,9 +345,6 @@ endtBtn.addEventListener('click',() => {
         endGame()
 });
 
-// בניית הלוח בטעינת העמוד
-createBoard();
-
 
 boardSizeSelect.addEventListener('change', () => {
     boardSize = parseInt(boardSizeSelect.value);
@@ -357,7 +361,7 @@ function winReverseSnake() {
     isPaused = false;
     clearInterval(gameInterval);
 
-    finalScoreText.textContent = `אלוף! כיווצת את הנחש עד הסוף 🏆`;
+    finalScoreText.textContent = `אלוף! כיווצת את הנחש עד הסוף ושיחקת לשם שמיים 🏆`;
     gameOverBox.classList.remove('hidden');
 
     recordGameActivity('סנייק', score, `${applesEaten} תפוחים`);
@@ -370,3 +374,7 @@ function winReverseSnake() {
     startBtn.classList.remove('nav-active-border');
     endtBtn.classList.remove('nav-active-border');
 }
+
+
+// בניית הלוח בטעינת העמוד
+createBoard();

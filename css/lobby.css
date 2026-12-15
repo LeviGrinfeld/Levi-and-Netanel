@@ -174,4 +174,9 @@ h2, h3 {
         padding: 6px;
         font-size: 0.8rem;
     }
+        .user-greeting {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
 }
