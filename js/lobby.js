@@ -61,7 +61,7 @@ function renderUserHistory() {
         tr.innerHTML = `
             <td>${item.game}</td>
             <td>${item.result}</td>
-            <td>+${item.score}</td>
+            <td>${item.score}</td>
             <td>${item.date}</td>
         `;
         tbody.appendChild(tr);
