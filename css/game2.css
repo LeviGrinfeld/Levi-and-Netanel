@@ -1,4 +1,6 @@
-/* עיצוב משחק 4 בשורה מבוסס DOM ו-CSS Grid */
+/* ===== Connect 4 Game ===== */
+
+/* Turn status bar */
 .status-bar {
     display: flex;
     align-items: center;
@@ -12,12 +14,13 @@
     font-weight: bold;
 }
 
-/* לוח כחול קלאסי 7 עמודות על 6 שורות */
+/* Classic blue board: 7 columns by 6 rows */
+/* Game board */
 .c4-board {
     display: grid;
     grid-template-columns: repeat(7, 60px);
     grid-template-rows: repeat(6, 60px);
-    min-width: max-content; /* שומר על שלמות הלוח והעיגולים */
+    min-width: max-content; /* Preserve the board and disc dimensions */
     gap: 8px;
     background-color: #1d4ed8;
     padding: 15px;

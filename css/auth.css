@@ -1,4 +1,6 @@
-/* עיצוב עמוד כניסה והרשמה */
+/* ===== Login and Registration Page ===== */
+
+/* Centered authentication card layout */
 body {
     display: flex;
     justify-content: center;
@@ -6,6 +8,7 @@ body {
     padding: 20px;
 }
 
+/* Login and registration container */
 .auth-container {
     background-color: var(--card-bg);
     padding: 30px;
@@ -15,12 +18,14 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
+/* Login/registration tab bar */
 .tabs {
     display: flex;
     margin-bottom: 20px;
     border-bottom: 2px solid #334155;
 }
 
+/* Tab buttons */
 .tab-btn {
     flex: 1;
     background: none;
@@ -38,10 +43,12 @@ body {
     font-weight: bold;
 }
 
+/* Form fields */
 .form-group {
     margin-bottom: 15px;
 }
 
+/* Field labels */
 .form-group label {
     display: block;
     margin-bottom: 5px;
@@ -49,6 +56,7 @@ body {
     font-size: 0.9rem;
 }
 
+/* Input fields and focus state */
 .form-group input {
     width: 100%;
     padding: 10px;
@@ -64,11 +72,13 @@ body {
     border-color: var(--primary);
 }
 
+/* Full-width action button */
 .full-width {
     width: 100%;
     margin-top: 10px;
 }
 
+/* User message area */
 .message-box {
     margin-top: 15px;
     padding: 10px;
@@ -77,12 +87,14 @@ body {
     font-size: 0.95rem;
 }
 
+/* Error message */
 .message-box.error {
     background-color: rgba(239, 68, 68, 0.2);
     color: #fca5a5;
     border: 1px solid var(--danger);
 }
 
+/* Success message */
 .message-box.success {
     background-color: rgba(34, 197, 94, 0.2);
     color: #86efac;

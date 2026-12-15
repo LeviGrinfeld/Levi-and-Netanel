@@ -1,13 +1,13 @@
 /**
- * קובץ ניהול נתונים מרכזי (LocalStorage)
- * אחראי על שמירה ושליפה של רשימת המשתמשים, שיאים אישיים והיסטוריית משחקים.
+ * Central data management module (LocalStorage).
+ * Handles saving/loading users, personal records, and game history.
  */
 
 const USERS_KEY = 'arcade_users';
 
 /**
- * שליפת רשימת כל המשתמשים הרשומים מה-LocalStorage
- * @returns {Array} מערך של אובייקטי משתמשים
+ * Retrieves all registered users from LocalStorage.
+ * @returns {Array} Array of user objects.
  */
 function getAllUsers() {
     const data = localStorage.getItem(USERS_KEY);
@@ -15,18 +15,18 @@ function getAllUsers() {
 }
 
 /**
- * שמירת מערך המשתמשים המעודכן ב-LocalStorage
- * @param {Array} usersArray 
+ * Saves the updated user array to LocalStorage.
+ * @param {Array} usersArray
  */
 function saveAllUsers(usersArray) {
     localStorage.setItem(USERS_KEY, JSON.stringify(usersArray));
 }
 
 /**
- * שמירת שיא אישי נפרד לכל משחק והיסטוריית פעילות עבור המשתמש המחובר
- * @param {string} gameName - שם המשחק ('סנייק' או '4 בשורה')
- * @param {number} score - הניקוד שהושג במשחק הנוכחי
- * @param {string} resultText - תיאור קצר של התוצאה
+ * Saves a separate personal record per game and activity history for the logged-in user.
+ * @param {string} gameName - Game name ('Snake' or 'Connect 4').
+ * @param {number} score - Score achieved in the current game.
+ * @param {string} resultText - Short description of the result.
  */
 function recordGameActivity(gameName, score, resultText) {
     const currentUser = getCurrentUser();
@@ -36,7 +36,7 @@ function recordGameActivity(gameName, score, resultText) {
     const userIndex = users.findIndex(u => u.username === currentUser.username);
     
     if (userIndex !== -1) {
-        // עדכון שיא לסנייק וספירת ניצחונות ל-4 בשורה
+        // Update the Snake high score and Connect 4 win count.
         if (gameName === 'סנייק') {
             const currentSnakeHigh = users[userIndex].snakeHighScore || 0;
             users[userIndex].snakeHighScore = Math.max(currentSnakeHigh, score);
@@ -44,7 +44,7 @@ function recordGameActivity(gameName, score, resultText) {
             users[userIndex].connect4Wins = (users[userIndex].connect4Wins || 0) + 1;
         }
         
-        // הוספה להיסטוריית פעילויות
+        // Add the activity to the user's history.
         if (!users[userIndex].history) {
             users[userIndex].history = [];
         }

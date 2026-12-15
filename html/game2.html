@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Connect 4 game page -->
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +11,7 @@
 </head>
 <body>
 
+    <!-- Header and game mode selector -->
     <header class="game-header">
         <a href="lobby.html" class="btn btn-secondary">⬅ חזרה לעמוד ראשי</a>
         <h1>🔴🟡 4 בשורה</h1>
@@ -23,16 +25,17 @@
     </header>
 
     <main class="game-container">
+        <!-- Status bar and game controls -->
         <div class="status-bar">
             <span id="turn-indicator">תור: שחקן אדום 🔴</span>
             <button id="reset-btn" class="btn">משחק חדש</button>
         </div>
 
                <div class="board-wrapper">
-            <!-- לוח 6 שורות על 7 עמודות (מיוצר דינמית ב-DOM) -->
+            <!-- 6-row, 7-column board (created dynamically in the DOM) -->
             <div id="connect4-board" class="c4-board"></div>
 
-            <!-- הודעת ניצחון / תיקו -->
+            <!-- Win or draw message -->
             <div id="winner-banner" class="winner-box hidden">
                 <h2 id="winner-text"></h2>
                 <button id="play-again-btn" class="btn"> שחק שוב</button>

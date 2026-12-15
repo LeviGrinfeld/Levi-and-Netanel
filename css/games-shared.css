@@ -1,4 +1,6 @@
-/* עיצוב משותף לכל עמודי המשחקים (כותרת, סרגל בקרה, חלונית סיום ורספונסיביות) */
+/* ===== Shared styles for all game pages ===== */
+
+/* Game header */
 .game-header {
     background-color: var(--card-bg);
     padding: 15px 30px;
@@ -8,6 +10,7 @@
     border-bottom: 1px solid #334155;
 }
 
+/* Secondary link button */
 .btn-secondary {
     background-color: #475569;
     text-decoration: none;
@@ -17,6 +20,7 @@
     background-color: #334155;
 }
 
+/* Main game content area */
 .game-container {
     display: flex;
     flex-direction: column;
@@ -24,6 +28,7 @@
     padding: 25px 20px;
 }
 
+/* Settings control bar */
 .controls-bar {
     display: flex;
     align-items: center;
@@ -35,6 +40,7 @@
     border: 1px solid #334155;
 }
 
+/* Option selector */
 select {
     padding: 8px 12px;
     border-radius: 6px;
@@ -44,11 +50,13 @@ select {
     font-size: 1rem;
 }
 
+/* Board wrapper */
 .board-wrapper {
     position: relative;
     display: inline-block;
 }
 
+/* Game-over and winner panels */
 .game-over,
 .winner-box {
     background-color: rgba(30, 41, 59, 0.96);
@@ -66,7 +74,7 @@ select {
     left: 50%;
     transform: translate(-50%, -50%);
     margin-top: 0;
-    width: 280px; /* רוחב קבוע שנראה מעולה גם מעל לוח פיצי */
+    width: 280px; /* Fixed width that also fits the compact board */
     padding: 18px 20px;
     z-index: 5;
 }
