@@ -28,14 +28,17 @@
             <button id="reset-btn" class="btn">משחק חדש</button>
         </div>
 
-        <!-- לוח 6 שורות על 7 עמודות (מיוצר דינמית ב-DOM) -->
-        <div id="connect4-board" class="c4-board"></div>
+               <div class="board-wrapper">
+            <!-- לוח 6 שורות על 7 עמודות (מיוצר דינמית ב-DOM) -->
+            <div id="connect4-board" class="c4-board"></div>
 
-        <!-- הודעת ניצחון / תיקו -->
-        <div id="winner-banner" class="winner-box hidden">
-            <h2 id="winner-text"></h2>
-            <button id="play-again-btn" class="btn">סיבוב נוסף</button>
+            <!-- הודעת ניצחון / תיקו -->
+            <div id="winner-banner" class="winner-box hidden">
+                <h2 id="winner-text"></h2>
+                <button id="play-again-btn" class="btn"> שחק שוב</button>
+            </div>
         </div>
+
     </main>
 
     <script src="../js/storage.js"></script>

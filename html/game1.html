@@ -52,14 +52,17 @@
 
         <p class="instructions">השתמש בחיצי המקלדת כדי לנווט את הנחש ולאסוף תפוחים 🍎</p>
 
-        <!-- לוח המשחק (מיוצר דינמית ע"י JS) -->
-        <div id="game-board" class="board"></div>
+               <div class="board-wrapper">
+            <div id="game-board" class="board"></div>
 
-        <!-- חלונית סיום משחק -->
-        <div id="game-over-box" class="game-over hidden">
-            <h2>המשחק נגמר!</h2>
-            <p id="final-score-text"></p>
+            <!-- חלונית סיום משחק צפה במרכז הלוח -->
+            <div id="game-over-box" class="game-over hidden">
+                <h2>המשחק נגמר!</h2>
+                <p id="final-score-text"></p>
+                <button onclick="startGame()" class="btn">שחק שוב</button>
+            </div>
         </div>
+
     </main>
 
     <script src="../js/storage.js"></script>

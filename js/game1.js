@@ -60,7 +60,10 @@ function createBoard() {
 function startGame() {
     clearInterval(gameInterval);
     gameOverBox.classList.add('hidden');
-    const center = Math.floor((boardSize * boardSize) / 2) + Math.floor(boardSize / 2);
+    const midRow = Math.floor(boardSize / 2);
+    const midCol = Math.floor(boardSize / 2);
+    const center = (midRow * boardSize) + midCol;
+
     // איפוס משתנים
        if (gameModeSelect.value === '6') {
         snake = [];
@@ -71,9 +74,11 @@ function startGame() {
             }
         }
         snake.reverse();
-    } else {
-        const center = Math.floor((boardSize * boardSize) / 2) + Math.floor(boardSize / 2);
+    } else if(boardSize!==5){
         snake = [center, center - 1, center - 2];
+    }
+        else if(boardSize===5){
+        snake = [center];
     }
 
     direction = 1;

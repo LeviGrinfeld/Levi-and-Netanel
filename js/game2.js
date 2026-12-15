@@ -120,11 +120,11 @@ function checkEndConditions() {
         const isAI = modeSelect.value === 'ai';
         let message = '';
         if (currentPlayer === 1) {
-            message = isAI ? 'ניצחת את המחשב! 🎉 (+100 נקודות)' : 'שחקן אדום ניצח! 🔴 (+100 נקודות)';
-            recordGameActivity('4 בשורה', 100, isAI ? 'ניצחון על המחשב' : 'ניצחון אדום');
+            message = isAI ? 'ניצחת את המחשב! 🎉 (+100 נקודות)' : 'שחקן אדום ניצח! 🔴';
+            if(isAI)
+                recordGameActivity('4 בשורה', 100,'ניצחון על המחשב');
         } else {
-            message = isAI ? 'המחשב ניצח הפעם 🤖' : 'שחקן צהוב ניצח! 🟡 (+50 נקודות)';
-            if (!isAI) recordGameActivity('4 בשורה', 50, 'ניצחון צהוב');
+            message = isAI ? 'המחשב ניצח הפעם 🤖' : 'שחקן צהוב ניצח! 🟡';
         }
 
         winnerText.textContent = message;
