@@ -44,9 +44,6 @@ function renderLeaderboard() {
 }
 
 
-/**
- * הצגת היסטוריית המשחקים של המשתמש המחובר
- */
 function renderUserHistory() {
     const tbody = document.getElementById('history-body');
     tbody.innerHTML = '';
@@ -65,10 +62,12 @@ function renderUserHistory() {
             <td>${item.game}</td>
             <td>${item.result}</td>
             <td>+${item.score}</td>
+            <td>${item.date}</td>
         `;
         tbody.appendChild(tr);
     });
 }
+
 
 // כפתור התנתקות
 document.getElementById('logout-btn').addEventListener('click', () => {
