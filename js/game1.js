@@ -65,7 +65,7 @@ function startGame() {
     applesEaten = 0;
     scoreElement.textContent = score;
     applesElement.textContent = applesEaten;
-
+    endtBtn.disabled = false;
     const midRow = Math.floor(boardSize / 2);
     const midCol = Math.floor(boardSize / 2);
     const center = (midRow * boardSize) + midCol;
@@ -98,7 +98,6 @@ function startGame() {
     difficultySelect.disabled = true;
     boardSizeSelect.disabled = true;
     startBtn.textContent = 'השהה ⏸️';
-    endtBtn.disabled=false;
     startBtn.classList.add('nav-active-border');
     endtBtn.classList.add('nav-active-border');
 
@@ -354,13 +353,14 @@ function endGame() {
 
     if (mode === '7' || mode === '8') {
         finalScoreText.textContent = `הבוט סיים לרוץ! נאכלו ${applesEaten} תפוחים `;
+    } else {
+        finalScoreText.textContent = `צברת ${score} נקודות (${applesEaten} תפוחים)!`;
     }
-    else{
-    finalScoreText.textContent = `צברת ${score} נקודות (${applesEaten} תפוחים)!`;
+
     gameOverBox.classList.remove('hidden');
 
     // Save to LocalStorage through the shared data module.
-    if (applesEaten ) {
+    if (applesEaten) {
         recordGameActivity('סנייק', score, ` ${applesEaten} תפוחים`);
     }
 
@@ -373,8 +373,8 @@ function endGame() {
     startBtn.textContent = 'התחל משחק ▶️';
     startBtn.classList.remove('nav-active-border');
     endtBtn.classList.remove('nav-active-border');
-    }
 }
+
 
 // Listen for arrow keys and prevent page scrolling during gameplay.
 document.addEventListener('keydown', (e) => {
