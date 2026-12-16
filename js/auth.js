@@ -1,8 +1,8 @@
 /**
- * ניהול תהליכי הרשמה, התחברות, בדיקת תקינות וחסימת משתמשים
+ * Handles registration, login, validation, and account blocking.
  */
 
-// הפניה אוטומטית ללובי אם המשתמש כבר מחובר וה-Cookie בתוקף
+// Redirect to the lobby if the user is already logged in with a valid cookie.
 if (getCurrentUser()) {
     window.location.href = 'html/lobby.html';
 }
@@ -14,14 +14,14 @@ const registerForm = document.getElementById('register-form');
 const messageBox = document.getElementById('auth-message');
 
 /**
- * הצגת הודעת שגיאה או הצלחה למשתמש
+ * Displays an error or success message to the user.
  */
 function showMessage(text, isError = true) {
     messageBox.textContent = text;
     messageBox.className = `message-box ${isError ? 'error' : 'success'}`;
 }
 
-// מעבר בין לשונית התחברות להרשמה
+// Switch between the login and registration tabs.
 tabLogin.addEventListener('click', () => {
     tabLogin.classList.add('active');
     tabRegister.classList.remove('active');
@@ -38,7 +38,7 @@ tabRegister.addEventListener('click', () => {
     messageBox.classList.add('hidden');
 });
 
-// טיפול בהרשמת משתמש חדש
+// Handle new user registration.
 registerForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -57,7 +57,7 @@ registerForm.addEventListener('submit', (e) => {
         return showMessage('שם המשתמש כבר תפוס, בחר שם אחר.');
     }
 
-    // יצירת אובייקט משתמש חדש
+    // Create a new user object.
     const newUser = {
         fullName,
         username,
@@ -80,7 +80,7 @@ registerForm.addEventListener('submit', (e) => {
     }, 1000);
 });
 
-// טיפול בהתחברות משתמש קיים כולל מנגנון חסימה
+// Handle login for an existing user, including the blocking mechanism.
 loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -96,12 +96,12 @@ loginForm.addEventListener('submit', (e) => {
 
     const user = users[userIndex];
 
-    // בדיקה האם המשתמש חסום
+    // Check whether the account is blocked.
     if (user.isBlocked) {
         return showMessage('החשבון נחסם עקב 3 ניסיונות כניסה שגויים.');
     }
 
-    // בדיקת סיסמה
+    // Validate the password.
     if (user.password !== password) {
         user.failedAttempts = (user.failedAttempts || 0) + 1;
         
@@ -115,7 +115,7 @@ loginForm.addEventListener('submit', (e) => {
         return showMessage(`סיסמה שגויה. נותרו לך עוד ${3 - user.failedAttempts} ניסיונות.`);
     }
 
-    // התחברות מוצלחת - איפוס ניסיונות שגויים ועדכון זמן כניסה
+    // Successful login - reset failed attempts and update the login time.
     user.failedAttempts = 0;
     user.lastLogin = new Date().toLocaleString('he-IL');
     saveAllUsers(users);

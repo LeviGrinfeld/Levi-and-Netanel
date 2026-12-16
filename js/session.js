@@ -1,14 +1,14 @@
 /**
- * קובץ ניהול סשן ועוגיות (Session & Cookies)
- * אחראי על יצירת חיבור, בדיקת תפוגת תוקף וניתוק משתמשים.
+ * Session and cookie management module.
+ * Handles login creation, expiration checks, and logout.
  */
 
 const SESSION_KEY = 'arcade_active_session';
 
 /**
- * יצירת "Cookie" (סשן עם זמן תפוגה) למשתמש שהתחבר בהצלחה
- * @param {string} username - שם המשתמש
- * @param {number} minutesToExpire - זמן תפוגה בדקות (ברירת מחדל: 30 דקות)
+ * Creates a session cookie with an expiration time for a successfully logged-in user.
+ * @param {string} username - User name.
+ * @param {number} minutesToExpire - Expiration time in minutes (default: 30).
  */
 function createSession(username, minutesToExpire = 30) {
     const now = new Date();
@@ -19,14 +19,14 @@ function createSession(username, minutesToExpire = 30) {
         expiresAt: expirationTime
     };
     
-    // שמירה גם ב-LocalStorage וגם ב-document.cookie לעמידה מלאה בדרישות
+    // Save to both LocalStorage and document.cookie.
     localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
     document.cookie = `userSession=${username}; expires=${new Date(expirationTime).toUTCString()}; path=/`;
 }
 
 /**
- * בדיקה האם קיים משתמש מחובר שהסשן שלו עדיין בתוקף
- * @returns {Object|null} אובייקט המשתמש המלא אם מחובר, או null אם פג תוקף/לא מחובר
+ * Checks whether a logged-in user has a valid session.
+ * @returns {Object|null} Full user object if logged in, otherwise null.
  */
 function getCurrentUser() {
     const sessionStr = localStorage.getItem(SESSION_KEY);
@@ -35,7 +35,7 @@ function getCurrentUser() {
     const session = JSON.parse(sessionStr);
     const now = new Date().getTime();
 
-    // בדיקת תפוגת תוקף
+    // Check whether the session has expired.
     if (now > session.expiresAt) {
         logoutUser();
         return null;
@@ -46,7 +46,7 @@ function getCurrentUser() {
 }
 
 /**
- * ניתוק משתמש ומחיקת הסשן וה-Cookie
+ * Logs out the user and removes the session and cookie.
  */
 function logoutUser() {
     localStorage.removeItem(SESSION_KEY);

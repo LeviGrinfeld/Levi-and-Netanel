@@ -1,4 +1,6 @@
-/* עיצוב כללי משותף לכל עמודי האתר */
+/* ===== Global styles shared by all pages ===== */
+
+/* Color and theme variables */
 :root {
     --primary: #4f46e5;
     --primary-hover: #4338ca;
@@ -10,6 +12,7 @@
     --success: #22c55e;
 }
 
+/* Base reset and typography */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -17,6 +20,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* General body layout */
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
@@ -24,6 +28,7 @@ body {
     min-height: 100vh;
 }
 
+/* Base button style */
 .btn {
     background-color: var(--primary);
     color: white;
@@ -36,6 +41,7 @@ body {
     transition: background-color 0.2s, transform 0.1s;
 }
 
+/* Button interaction states */
 .btn:hover {
     background-color: var(--primary-hover);
 }
@@ -44,6 +50,7 @@ body {
     transform: scale(0.98);
 }
 
+/* Hide inactive elements */
 .hidden {
     display: none !important;
 }

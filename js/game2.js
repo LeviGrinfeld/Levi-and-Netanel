@@ -1,6 +1,6 @@
 /**
- * משחק 4 בשורה (Connect 4) מבוסס לוגיקת מטריצה ומניפולציית DOM
- * תומך במשחק נגד המחשב או 2 שחקנים, כולל זיהוי ניצחון בכל הכיוונים ושמירת ניקוד.
+ * DOM-based Connect 4 game with matrix logic.
+ * Supports play against AI or two players, win detection in all directions, and score saving.
  */
 
 if (!getCurrentUser()) {
@@ -15,12 +15,12 @@ const modeSelect = document.getElementById('game-mode');
 const winnerBanner = document.getElementById('winner-banner');
 const winnerText = document.getElementById('winner-text');
 
-let grid = []; // 0 = ריק, 1 = אדום, 2 = צהוב
+let grid = []; // 0 = empty, 1 = red, 2 = yellow
 let currentPlayer = 1;
 let gameActive = true;
 
 /**
- * אתחול הלוח והמערך הדו-ממדי
+ * Initializes the board and two-dimensional grid.
  */
 function initGame() {
     grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
@@ -32,7 +32,7 @@ function initGame() {
 }
 
 /**
- * יצירת תאי הלוח ב-DOM וחיבור אירועי לחיצה לעמודות
+ * Creates board cells in the DOM and attaches column click handlers.
  */
 function renderBoard() {
     boardEl.innerHTML = '';
@@ -53,20 +53,20 @@ function renderBoard() {
 }
 
 /**
- * טיפול בבחירת עמודה והפלת דיסקית למקום הפנוי הנמוך ביותר
+ * Handles column selection and drops a piece into the lowest empty position.
  */
 function handleColumnClick(col) {
     if (!gameActive) return;
-    if (modeSelect.value === 'ai' && currentPlayer === 2) return; // מונע לחיצה בזמן תור המחשב
+    if (modeSelect.value === 'ai' && currentPlayer === 2) return; // Prevent clicks during the AI turn.
 
     if (dropPiece(col, currentPlayer)) {
         if (checkEndConditions()) return;
 
-        // החלפת תור
+        // Switch turns.
         currentPlayer = currentPlayer === 1 ? 2 : 1;
         updateTurnText();
 
-        // אם משחקים נגד המחשב ותורו הגיע
+        // If playing against the computer, start the AI turn.
         if (modeSelect.value === 'ai' && currentPlayer === 2 && gameActive) {
             setTimeout(makeAIMove, 450);
         }
@@ -74,7 +74,7 @@ function handleColumnClick(col) {
 }
 
 /**
- * הכנסת דיסקית לעמודה ועדכון ה-DOM
+ * Inserts a piece into a column and updates the DOM.
  */
 function dropPiece(col, player) {
     for (let r = ROWS - 1; r >= 0; r--) {
@@ -85,11 +85,11 @@ function dropPiece(col, player) {
             return true;
         }
     }
-    return false; // העמודה מלאה
+    return false; // Column is full.
 }
 
 /**
- * מהלך בסיסי של המחשב (מחפש עמודה פנויה, עם העדפה למרכז)
+ * Performs a basic computer move, searching for an available column with a center preference.
  */
 function makeAIMove() {
     if (!gameActive) return;
@@ -109,7 +109,7 @@ function makeAIMove() {
 }
 
 /**
- * בדיקת ניצחון (אופקי, אנכי ואלכסונים) או תיקו
+ * Checks for a win in horizontal, vertical, or diagonal directions, or for a draw.
  */
 function checkEndConditions() {
     const winCells = findWinningCells(currentPlayer);
@@ -132,7 +132,7 @@ function checkEndConditions() {
         return true;
     }
 
-    // בדיקת תיקו (לוח מלא)
+    // Check for a draw (the board is full).
     if (grid[0].every(cell => cell !== 0)) {
         gameActive = false;
         winnerText.textContent = 'תיקו! הלוח מלא 🤝 (+25 נקודות)';
@@ -145,14 +145,14 @@ function checkEndConditions() {
 }
 
 /**
- * אלגוריתם חיפוש רביעייה מנצחת והחזרת הקואורדינטות שלה
+ * Finds a winning four-in-a-row sequence and returns its coordinates.
  */
 function findWinningCells(player) {
     const directions = [
-        { dr: 0, dc: 1 },  // אופקי
-        { dr: 1, dc: 0 },  // אנכי
-        { dr: 1, dc: 1 },  // אלכסון יורד
-        { dr: 1, dc: -1 }  // אלכסון עולה
+        { dr: 0, dc: 1 },  // Horizontal
+        { dr: 1, dc: 0 },  // Vertical
+        { dr: 1, dc: 1 },  // Descending diagonal
+        { dr: 1, dc: -1 }  // Ascending diagonal
     ];
 
     for (let r = 0; r < ROWS; r++) {
@@ -178,6 +178,10 @@ function findWinningCells(player) {
 }
 
 
+/**
+ * Highlights the cells that make up the winning sequence.
+ * @param {Array<{r: number, c: number}>} cells - Winning sequence coordinates.
+ */
 function highlightWin(cells) {
     cells.forEach(cell => {
         const slot = boardEl.querySelector(`.slot[data-row="${cell.r}"][data-col="${cell.c}"]`);
@@ -185,6 +189,9 @@ function highlightWin(cells) {
     });
 }
 
+/**
+ * Updates the text that shows whose turn it is.
+ */
 function updateTurnText() {
     if (currentPlayer === 1) {
         turnIndicator.textContent = 'תור: שחקן אדום 🔴';

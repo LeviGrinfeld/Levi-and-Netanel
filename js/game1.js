@@ -1,9 +1,9 @@
 /**
- * משחק סנייק (Snake) מבוסס מניפולציית DOM ללא Canvas
- * כולל רמות קושי שונות, תנועה מבוססת טיימר ושמירת ניקוד ל-LocalStorage
+ * DOM-based Snake game without Canvas.
+ * Includes difficulty levels, timer-based movement, and LocalStorage score saving.
  */
 
-// הגנה: וידוא שהמשתמש מחובר
+// Security check: ensure the user is logged in.
 if (!getCurrentUser()) {
     window.location.href = '../index.html';
 }
@@ -27,7 +27,7 @@ let obstacles = [];
 let cells = [];
 let snake = [];
 let appleIndex = 0;
-let direction = 1; // 1: ימין, -1: שמאל, -20: למעלה, 20: למטה
+let direction = 1; // 1: right, -1: left, -20: up, 20: down
 let nextDirection = 1;
 let score = 0;
 let applesEaten = 0;
@@ -37,10 +37,10 @@ let isGameRunning = false;
 
 
 /**
- * יצירת תאי הלוח ב-DOM
+ * Creates the board cells in the DOM.
  */
 function createBoard() {
-    boardElement.style.setProperty('--board-size', boardSize); // מעדכן את ה-CSS אוטומטית!
+    boardElement.style.setProperty('--board-size', boardSize); // Updates the CSS automatically.
     const minPageWidth = Math.max(500, (boardSize * 20) + 60);
     document.body.style.minWidth = `${minPageWidth}px`;
 
@@ -56,7 +56,7 @@ function createBoard() {
 
 
 /**
- * אתחול והתחלת משחק חדש
+ * Initializes and starts a new game.
  */
 function startGame() {
     clearInterval(gameInterval);
@@ -102,17 +102,17 @@ function startGame() {
     startBtn.classList.add('nav-active-border');
     endtBtn.classList.add('nav-active-border');
 
-    // ניקוי הלוח וציור ראשוני
+    // Clear the board and draw the initial state.
     cells.forEach(c => c.className = 'cell');
     drawSnake();
     spawnApple();
 
     obstacles = [];
     if (gameModeSelect.value === '3'||gameModeSelect.value ==='4') {
-        spawnObstacles(8); // מייצר 8 מכשולים על הלוח
+        spawnObstacles(8); // Generate 8 obstacles on the board.
     }
 
-    // הפעלת טיימר התנועה לפי רמת הקושי שנבחרה
+    // Start movement timer according to the selected difficulty.
     const speed = parseInt(difficultySelect.value);
     gameInterval = setInterval(moveSnake, speed);
 
@@ -121,7 +121,7 @@ function startGame() {
 }
 
 /**
- * ציור הנחש על תאי ה-DOM
+ * Draws the snake in the DOM cells.
  */
 function drawSnake() {
     cells.forEach(c => c.classList.remove('snake', 'snake-head'));
@@ -133,7 +133,7 @@ function drawSnake() {
 }
 
 /**
- * הגרלת מיקום חדש לתפוח אך ורק בתא פנוי לחלוטין
+ * Places the apple at a random position based on the board state and game mode.
  */
 function spawnApple() {
     if (appleIndex >= 0 && cells[appleIndex]) {
@@ -163,8 +163,8 @@ function spawnApple() {
 
 
 /**
- * הגרלת קרשים (מכשולים באורך 2 משבצות) במאונך ובמאוזן
- * @param {number} plankCount - כמות הקרשים להצבה על הלוח
+ * Randomly places 2-cell obstacles horizontally or vertically.
+ * @param {number} plankCount - Number of planks to place.
  */
 function spawnObstacles(plankCount) {
     let created = 0;
@@ -172,7 +172,7 @@ function spawnObstacles(plankCount) {
 
     
    const midRowStart = Math.floor(boardSize / 2) * boardSize;
-// פונקציית עזר שבודקת שתא מסוים פנוי ובטוח להצבה
+// Helper function that checks whether a cell is safe and available for placement.
     const isCellSafe = (idx) => {
         return idx >= 0 &&
                idx < boardSize * boardSize &&
@@ -185,10 +185,10 @@ function spawnObstacles(plankCount) {
     while (created < plankCount && attempts < 200) {
         attempts++;
         const pos1 = Math.floor(Math.random() * (boardSize * boardSize));
-        const isHorizontal = Math.random() < 0.5; // 50% סיכוי למאוזן, 50% למאונך
+        const isHorizontal = Math.random() < 0.5; // 50% horizontal, 50% vertical.
 
         if (isHorizontal) {
-            // מוודא שהתא הראשון לא נמצא בקצה הימני של השורה (כדי שלא יגלוש לשורה הבאה)
+            // Ensure the first cell is not at the right edge of the row.
             if (pos1 % boardSize === boardSize - 1) continue;
             const pos2 = pos1 + 1;
 
@@ -199,7 +199,7 @@ function spawnObstacles(plankCount) {
                 created++;
             }
         } else {
-            // קרש מאונך: תא ראשון ותא אחד מתחתיו (+20)
+            // Vertical plank: the first cell and the cell below it (+20).
             const pos2 = pos1 + boardSize;
 
             if (isCellSafe(pos1) && isCellSafe(pos2)) {
@@ -263,7 +263,10 @@ function autoSteerBot() {
 
 
 /**
- * צעד תנועה בודד של הנחש ובדיקת התנגשויות
+ * Moves the snake by one step and checks for collisions.
+ */
+/**
+ * Performs one movement step and updates the board state.
  */
 function moveSnake() {
     const mode = gameModeSelect.value;
@@ -277,7 +280,7 @@ function moveSnake() {
     const head = snake[0];
     let newHead = head + direction;
 
-    // בדיקת מיקום ביחס לקירות
+    // Check position relative to the walls.
     const atTop = direction === -boardSize && head < boardSize;
     const atBottom = direction === boardSize && head >= boardSize * (boardSize - 1);
     const atRight = direction === 1 && head % boardSize === boardSize - 1;
@@ -304,7 +307,7 @@ function moveSnake() {
 
     snake.unshift(newHead);
 
-    // בדיקת אכילת תפוח
+    // Check whether the snake ate an apple.
     if (newHead === appleIndex) {
         applesEaten++;
         applesElement.textContent = applesEaten;
@@ -341,7 +344,7 @@ function moveSnake() {
 
 
 /**
- * סיום המשחק ושמירת הניקוד בהיסטוריית המשתמש
+ * Ends the game and saves the score to the user's history.
  */
 function endGame() {
     isGameRunning = false;
@@ -355,8 +358,8 @@ function endGame() {
     else{
     finalScoreText.textContent = `צברת ${score} נקודות (${applesEaten} תפוחים)!`;
     gameOverBox.classList.remove('hidden');
-    }
-    // שמירה ב-LocalStorage דרך קובץ התשתית
+
+    // Save to LocalStorage through the shared data module.
     if (applesEaten ) {
         recordGameActivity('סנייק', score, ` ${applesEaten} תפוחים`);
     }
@@ -370,11 +373,10 @@ function endGame() {
     startBtn.textContent = 'התחל משחק ▶️';
     startBtn.classList.remove('nav-active-border');
     endtBtn.classList.remove('nav-active-border');
-
-
+    }
 }
 
-// האזנה למקשי החצים (ומונע גלילה של הדף בזמן משחק)
+// Listen for arrow keys and prevent page scrolling during gameplay.
 document.addEventListener('keydown', (e) => {
         const mode = gameModeSelect.value;
     if (!isGameRunning|| isPaused|| mode === '7' || mode === '8') return;
@@ -392,15 +394,15 @@ document.addEventListener('keydown', (e) => {
 
 startBtn.addEventListener('click', () => {
     if (!isGameRunning) {
-        // מצב 1: המשחק עוד לא התחיל -> מתחילים חדש
+        // State 1: the game has not started yet -> start a new game.
         startGame();
     } else if (!isPaused) {
-        // מצב 2: המשחק רץ -> משהים את הטיימר
+        // State 2: the game is running -> pause the timer.
         isPaused = true;
         clearInterval(gameInterval);
         startBtn.textContent = 'המשך ▶️';
     } else {
-        // מצב 3: המשחק מושהה -> ממשיכים מאותה נקודה
+        // State 3: the game is paused -> continue from the same point.
         isPaused = false;
         const speed = parseInt(difficultySelect.value);
         gameInterval = setInterval(moveSnake, speed);
@@ -422,7 +424,7 @@ boardSizeSelect.addEventListener('change', () => {
 
 
 /**
- * סיום בניצחון במצב סנייק הפוך (כשהנחש הצטמצם לחוליה אחת)
+ * Ends in victory for Reverse Snake mode when the snake shrinks to one segment.
  */
 function winReverseSnake() {
     isGameRunning = false;
@@ -451,5 +453,5 @@ function winReverseSnake() {
 }
 
 
-// בניית הלוח בטעינת העמוד
+// Build the board when the page loads.
 createBoard();

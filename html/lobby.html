@@ -1,4 +1,4 @@
-<!-- עמוד הלובי הראשי: הצגת משחקים, הוראות ב-iframe, טבלת מובילים והיסטוריה -->
+<!-- Main lobby page: game selection, instructions iframe, leaderboard, and history -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -20,12 +20,12 @@
     </header>
 
     <main class="container">
-        <!-- אזור בחירת משחקים -->
+        <!-- Game selection area -->
         <section class="games-section">
             <h2>בחר משחק</h2>
             <div class="games-grid">
                 
-                <!-- משחק 1: פעיל -->
+                <!-- Game 1: active -->
                 <div class="game-card active-game">
                     <img src="../img/snake.svg" alt="סנייק" class="game-img">
                     <h3>סנייק (Snake)</h3>
@@ -33,7 +33,7 @@
                     <a href="game1.html" class="btn">שחק עכשיו</a>
                 </div>
 
-                <!-- משחק 2: פעיל -->
+                <!-- Game 2: active -->
                 <div class="game-card active-game">
                     <img src="../img/connect4.svg" alt="4 בשורה" class="game-img">
                     <h3>4 בשורה</h3>
@@ -41,7 +41,7 @@
                     <a href="game2.html" class="btn">שחק עכשיו</a>
                 </div>
 
-                <!-- משחק 3: בפיתוח -->
+                <!-- Game 3: in development -->
                 <div class="game-card dev-game">
                     <span class="dev-badge">עדיין בפיתוח</span>
                     <img src="../img/set.svg" alt="סט" class="game-img">
@@ -50,7 +50,7 @@
                     <button class="btn disabled" disabled>בקרוב...</button>
                 </div>
 
-                <!-- משחק 4: בפיתוח -->
+                <!-- Game 4: in development -->
                 <div class="game-card dev-game">
                     <span class="dev-badge">עדיין בפיתוח</span>
                     <img src="../img/tictactoe.svg" alt="איקס עיגול" class="game-img">
@@ -62,13 +62,13 @@
             </div>
         </section>
 
-        <!-- אזור הוראות משחק מוטמע באמצעות iframe -->
+        <!-- Embedded game instructions using an iframe -->
         <section class="instructions-section">
             <h3>📖 חוקים והוראות המשחקים</h3>
             <iframe src="instructions.html" title="הוראות המשחקים" class="instructions-frame"></iframe>
         </section>
 
-        <!-- אזור נתונים וטבלאות -->
+        <!-- Data and table area -->
         <section class="stats-section">
             <div class="stats-box">
                 <h3>🏆 טבלת מובילים (כל המשתמשים)</h3>
@@ -82,7 +82,7 @@
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body">
-                        <!-- ימולא דינמית ע"י JS -->
+                        <!-- Filled dynamically by JavaScript -->
                     </tbody>
                 </table>
             </div>
@@ -99,7 +99,7 @@
                         </tr>
                     </thead>
                     <tbody id="history-body">
-                        <!-- ימולא דינמית ע"י JS -->
+                        <!-- Filled dynamically by JavaScript -->
                     </tbody>
                 </table>
             </div>

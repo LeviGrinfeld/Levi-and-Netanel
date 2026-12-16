@@ -1,4 +1,6 @@
-/* עיצוב עמוד הלובי, כרטיסיות משחקים וטבלאות */
+/* ===== Lobby Page ===== */
+
+/* Top navigation bar */
 .navbar {
     background-color: var(--card-bg);
     padding: 15px 30px;
@@ -8,6 +10,7 @@
     border-bottom: 1px solid #334155;
 }
 
+/* Compact value badge */
 .badge {
     background-color: var(--primary);
     padding: 3px 10px;
@@ -15,6 +18,7 @@
     font-weight: bold;
 }
 
+/* Danger button state */
 .btn-danger {
     background-color: var(--danger);
 }
@@ -23,16 +27,19 @@
     background-color: #dc2626;
 }
 
+/* Main content container */
 .container {
     max-width: 1100px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
+/* Heading spacing */
 h2, h3 {
     margin-bottom: 20px;
 }
 
+/* Game-card grid */
 .games-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -40,6 +47,7 @@ h2, h3 {
     margin-bottom: 40px;
 }
 
+/* Individual game card */
 .game-card {
     background-color: var(--card-bg);
     border-radius: 12px;
@@ -53,6 +61,7 @@ h2, h3 {
     transition: transform 0.2s;
 }
 
+/* Active game-card hover effect */
 .game-card.active-game:hover {
     transform: translateY(-5px);
     border-color: var(--primary);
@@ -124,14 +133,14 @@ h2, h3 {
     color: var(--text-muted);
 }
 
-/* הצמדת סרגל הניווט העליון */
+/* Pin the top navigation bar */
 .navbar {
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
-/* עיצוב תמונות המשחקים */
+/* Game image styles */
 .game-img {
     width: 75px;
     height: 75px;
@@ -140,7 +149,7 @@ h2, h3 {
     border-radius: 14px;
 }
 
-/* עיצוב מסגרת ה-iframe */
+/* iframe container styles */
 .instructions-section {
     background-color: var(--card-bg);
     padding: 20px;
@@ -156,7 +165,7 @@ h2, h3 {
     border-radius: 8px;
 }
 
-/* צביעת שורות זוגיות בטבלאות (pseudo-class) */
+/* Style even table rows using a pseudo-class */
 .data-table tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, 0.03);
 }

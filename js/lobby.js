@@ -1,10 +1,10 @@
 /**
- * ניהול עמוד הלובי: אימות חיבור, הצגת נתוני משתמש, טבלת שיאים והיסטוריה
+ * Lobby management: authentication, user data, leaderboard, and history.
  */
 
 const currentUser = getCurrentUser();
 
-// אם המשתמש לא מחובר או שפג תוקף הסשן - החזר לדף הכניסה
+// Redirect to the login page if the user is not logged in or the session expired.
 if (!currentUser) {
     window.location.href = '../index.html';
 } else {
@@ -55,7 +55,7 @@ function renderUserHistory() {
         return;
     }
 
-    // הצגת 10 הפעילויות האחרונות
+    // Display the 10 latest activities.
     history.slice(0, 10).forEach(item => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -69,7 +69,7 @@ function renderUserHistory() {
 }
 
 
-// כפתור התנתקות
+// Logout button.
 document.getElementById('logout-btn').addEventListener('click', () => {
     logoutUser();
     window.location.href = '../index.html';
