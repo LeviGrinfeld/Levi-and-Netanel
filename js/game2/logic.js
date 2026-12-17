@@ -133,7 +133,7 @@ function checkEndConditions() {
  * Coordinates of the four winning cells, or null
  * if no winning sequence exists.
  */
-function findWinningCells(player) {
+function findWinningCells(player, gridToCheck = grid) {
 
     // Define the four possible winning directions.
     const directions = [
@@ -144,11 +144,11 @@ function findWinningCells(player) {
     ];
 
     // Iterate through every cell on the board.
-    for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
+    for (let r = 0; r < gridToCheck.length; r++) {
+        for (let c = 0; c < gridToCheck[0].length; c++) {
 
             // Skip cells that do not belong to the player.
-            if (grid[r][c] !== player) continue;
+            if (gridToCheck[r][c] !== player) continue;
 
             // Search for a winning sequence in each direction.
             for (const dir of directions) {
@@ -162,9 +162,9 @@ function findWinningCells(player) {
                     const nc = c + dir.dc * step;
 
                     // Validate the coordinates and player ownership.
-                    if (nr >= 0 && nr < ROWS &&
-                        nc >= 0 && nc < COLS &&
-                        grid[nr][nc] === player) {
+                    if (nr >= 0 && nr < gridToCheck.length &&
+                        nc >= 0 && nc < gridToCheck[0].length &&
+                        gridToCheck[nr][nc] === player) {
 
                         cells.push({ r: nr, c: nc });
 
@@ -185,4 +185,37 @@ function findWinningCells(player) {
 
     // No winning sequence was found.
     return null;
+}
+function copyGrid(originalGrid) {
+
+    // Create a new grid with the same dimensions.
+    const newGrid = Array.from({ length: originalGrid.length }, () =>
+        Array(originalGrid[0].length).fill(0)
+    );
+    for (let r = 0; r < originalGrid.length; r++) {
+        for (let c = 0; c < originalGrid[0].length; c++) {
+            newGrid[r][c] = originalGrid[r][c];
+        }       
+    }
+    return newGrid;
+}
+function simulateMove(grid, col, player) {
+    const newGrid = copyGrid(grid);
+    for (let r = grid.length - 1; r >= 0; r--) {
+        if (newGrid[r][col] === 0) {
+            newGrid[r][col] = player;
+             return newGrid;
+        }
+    }
+    return null; // Column is full
+}
+function findWinningColumns(grid, currentPlayer) {
+    const winningCols = [];
+    for (let c = 0; c < grid[0].length; c++) {
+        const simulatedGrid = simulateMove(grid, c, currentPlayer);
+        if (simulatedGrid && findWinningCells(currentPlayer, simulatedGrid)) {
+            winningCols.push(c);
+        }
+    }
+    return winningCols;
 }

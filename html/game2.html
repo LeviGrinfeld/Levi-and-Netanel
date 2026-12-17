@@ -11,18 +11,34 @@
 </head>
 <body>
 
-    <!-- Header and game mode selector -->
-    <header class="game-header">
-        <a href="lobby.html" class="btn btn-secondary">⬅ חזרה לעמוד ראשי</a>
-        <h1>🔴🟡 4 בשורה</h1>
-        <div class="mode-selector">
-            <label for="game-mode">מצב משחק:</label>
-            <select id="game-mode">
-                <option value="ai" selected>נגד המחשב</option>
-                <option value="pvp">2 שחקנים (מקומי)</option>
-            </select>
-        </div>
-    </header>
+    <!-- Header and game settings -->
+<header class="game-header">
+
+    <a href="lobby.html" class="btn btn-secondary">
+        ⬅ חזרה לעמוד ראשי
+    </a>
+
+    <h1>🔴🟡 4 בשורה</h1>
+
+    <!-- Game mode selector -->
+    <div class="mode-selector">
+        <label for="game-mode">מצב משחק:</label>
+        <select id="game-mode">
+            <option value="ai" selected>נגד המחשב</option>
+            <option value="pvp">2 שחקנים (מקומי)</option>
+        </select>
+    </div>
+
+    <!-- AI difficulty selector -->
+    <div class="mode-selector">
+        <label for="difficulty">רמת קושי:</label>
+        <select id="difficulty">
+            <option value="easy" selected>קל</option>
+            <option value="medium">בינוני</option>
+        </select>
+    </div>
+
+</header>
 
     <main class="game-container">
         <!-- Status bar and game controls -->

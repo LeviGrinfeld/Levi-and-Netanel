@@ -91,3 +91,5 @@ let currentPlayer = 1;
  * @type {boolean}
  */
 let gameActive = true;
+
+const difficultySelect = document.getElementById('difficulty');
