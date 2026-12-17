@@ -59,6 +59,6 @@ setInterval(() => {
     if (!isLoginPage && !getCurrentUser()) {
         window.location.replace('../index.html');
     }
-}, 30);
+}, 10);
 
 
