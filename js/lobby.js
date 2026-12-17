@@ -72,5 +72,6 @@ function renderUserHistory() {
 // Logout button.
 document.getElementById('logout-btn').addEventListener('click', () => {
     logoutUser();
-    window.location.href = '../index.html';
+    window.location.replace('../index.html');
 });
+

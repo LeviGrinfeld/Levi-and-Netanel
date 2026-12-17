@@ -123,3 +123,13 @@ loginForm.addEventListener('submit', (e) => {
     createSession(username, 30);
     window.location.href = 'html/lobby.html';
 });
+
+// חסימת כפתור "חזור" של הדפדפן מדף הכניסה לאחר התנתקות
+if (!getCurrentUser()) {
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', () => {
+        if (!getCurrentUser()) {
+            history.pushState(null, null, location.href);
+        }
+    });
+}

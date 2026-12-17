@@ -52,3 +52,13 @@ function logoutUser() {
     localStorage.removeItem(SESSION_KEY);
     document.cookie = "userSession=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }
+
+// חסימת כניסה דרך כפתור "חזור" בדפדפן לאחר התנתקות
+setInterval(() => {
+    const isLoginPage = window.location.pathname.endsWith('index.html');
+    if (!isLoginPage && !getCurrentUser()) {
+        window.location.replace('../index.html');
+    }
+}, 30);
+
+
