@@ -55,13 +55,10 @@ function logoutUser() {
 
 // חסימת כניסה דרך כפתור "חזור" בדפדפן לאחר התנתקות
 setInterval(() => {
-    const path = window.location.pathname;
-    // GitHub Pages serves the login page at ".../Levi-and-Netanel/" too,
-    // without "index.html" in the URL, so a trailing slash is also login.
-    const isLoginPage = path.endsWith('/') || path.endsWith('index.html');
+    const isLoginPage = window.location.pathname.endsWith('index.html');
     if (!isLoginPage && !getCurrentUser()) {
         window.location.replace('../index.html');
     }
-}, 30);
+}, 10);
 
 
