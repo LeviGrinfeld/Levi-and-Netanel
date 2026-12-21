@@ -62,7 +62,7 @@
             <button id="end-btn" class="btn btn-danger" disabled>סיים משחק</button>
         </div>
 
-        <p class="instructions">השתמש בחיצי המקלדת כדי לנווט את הנחש ולאסוף תפוחים 🍎</p>
+        <p class="instructions">במחשב: חיצי המקלדת. בנייד: הג׳ויסטיק הצף — אפשר לשחרר את הנעילה, לגרור אותו למקום נוח, לקבע אותו שם ולכוון איתו את הנחש 🍎</p>
 
                <div class="board-wrapper">
             <div id="game-board" class="board"></div>
@@ -76,6 +76,22 @@
         </div>
 
     </main>
+
+    <!-- Floating joystick for phones: unlock to move it, lock to pin it in place -->
+    <div id="floating-joystick" class="floating-joystick is-locked" aria-label="ג׳ויסטיק צף לשליטה בנחש">
+        <button id="joystick-lock" class="joystick-lock" type="button"
+                aria-pressed="true" aria-label="שחרר את הג׳ויסטיק כדי להזיז אותו"
+                title="שחרר כדי להזיז, נעל כדי לקבע">🔒</button>
+        <div class="joystick-ring" aria-hidden="true">
+            <span class="joystick-arrow joystick-arrow-up">▲</span>
+            <span class="joystick-arrow joystick-arrow-down">▼</span>
+            <span class="joystick-arrow joystick-arrow-left">◀</span>
+            <span class="joystick-arrow joystick-arrow-right">▶</span>
+            <div id="joystick-knob" class="joystick-knob">🐍</div>
+        </div>
+        <div id="joystick-hint" class="joystick-hint">מקובע</div>
+    </div>
+
 <script src="../js/storage.js"></script>
 <script src="../js/session.js"></script>
 <script src="../js/game1/state.js"></script>

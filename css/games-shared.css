@@ -101,3 +101,15 @@ select {
         justify-content: center;
     }
 }
+
+@media (max-width: 768px) {
+    .game-header {
+        padding: 12px;
+        text-align: center;
+    }
+
+    .board-wrapper .game-over,
+    .board-wrapper .winner-box {
+        width: min(280px, 86vw);
+    }
+}

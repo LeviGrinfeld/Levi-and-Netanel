@@ -13,12 +13,8 @@
 function createBoard() {
     // Update the CSS grid size.
     boardElement.style.setProperty('--board-size', boardSize);
-
-    // Adjust the minimum page width to fit the board.
-    const minPageWidth = Math.max(500, (boardSize * 20) + 60);
-    document.body.style.minWidth = `${minPageWidth}px`;
-
-    // Clear the previous board.
+    // The board scales with CSS, so phones do not get a forced minimum page width.
+// Clear the previous board.
     boardElement.innerHTML = '';
     cells = [];
 
